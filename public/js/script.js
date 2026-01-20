@@ -1,102 +1,77 @@
 
-// =======================
-// MOCK BACKEND (localStorage)
-// =======================
 
-// =======================
-// DATA
-// =======================
-
-// Config
-const API_BASE_URL = window.location.port === '3000' ? '' : 'http://localhost:3000';
-
-// Check if user is opening file directly
-if (window.location.protocol === 'file:') {
-  alert("⚠️ usage Warning ⚠️\n\nYou are opening this file directly.\nFeatures like Products and Checkout require the Backend Server.\n\nPlease go to: http://localhost:3000");
-}
-
-// Hardcoded data so products ALWAYS show
 let PRODUCTS = [
   {
     id: "x500",
     name: "Elite Strike X-500",
-    price: 79.99,
+    price: 63.99,
+
     img: "images/elitestrike.jpeg"
   },
   {
     id: "pro",
     name: "Tactical Blaster Pro",
-    price: 49.99,
+    price: 39.99,
+
     img: "images/tacticalpro.jpeg"
   },
   {
     id: "ammo1",
     name: "Foam Dart Pack (50)",
-    price: 19.99,
+    price: 15.99,
+
     img: "images/dart 50.jpeg"
   },
   {
     id: "ammo2",
     name: "Mega Dart Pack (100)",
-    price: 29.99,
+    price: 23.99,
+
     img: "images/dart 100.jpeg"
   },
   {
     id: "pistol",
     name: "Rapid Fire Pistol",
-    price: 34.99,
+    price: 27.99,
+
     img: "images/rapidfirepistol.jpeg"
   },
   {
     id: "bundle",
     name: "Ultimate Arsenal Bundle",
-    price: 129.99,
+    price: 99,
+
     img: "images/bundle.jpeg"
   }
 ];
 
-// We still try to fetch from server to get latest updates, but we render immediately
+
 async function fetchProducts() {
   const grid = document.getElementById("productGrid");
   if (!grid) return;
 
-  // Render immediately with hardcoded data
-  renderProducts();
 
-  try {
-    const res = await fetch(`${API_BASE_URL}/api/products`);
-    if (res.ok) {
-      PRODUCTS = await res.json();
-      renderProducts(); // Re-render if server has updates
-    }
-  } catch (err) {
-    console.log("Using local product data");
-  }
+  renderProducts();
 }
 
 
 let cart = JSON.parse(localStorage.getItem("cart")) || [];
 
-// =======================
-// DOM REFERENCES
-// =======================
+
 const productGrid = document.getElementById("productGrid");
 const cartBox = document.getElementById("cart");
 const cartList = document.getElementById("cartList");
 const cartTotal = document.getElementById("cartTotal");
 const cartCount = document.getElementById("cartCount");
 
-// =======================
-// RENDER PRODUCTS
-// =======================
-// =======================
-// RENDER PRODUCTS (Main Page)
-// =======================
+
 function renderProducts() {
-  if (!productGrid) return; // Guard clause if not on main page
+  if (!productGrid) return;
 
   productGrid.innerHTML = "";
   PRODUCTS.forEach(p => {
+    const priceDisplay = `$${p.price}`;
+
     productGrid.innerHTML += `
       <div class="card">
         <!-- Image is now clickable and opens new window -->
@@ -104,7 +79,7 @@ function renderProducts() {
             <img src="${p.img}" style="cursor: pointer;">
         </a>
         <h4>${p.name}</h4>
-        <p class="price">$${p.price}</p>
+        <p class="price">${priceDisplay}</p>
         <div class="card-actions-row" style="display: flex; gap: 10px;">
              <button class="pill" onclick="addToCart('${p.id}')">Add</button>
         </div>
@@ -113,45 +88,34 @@ function renderProducts() {
   });
 }
 
-// =======================
-// PRODUCT DETAILS PAGE
-// =======================
-async function fetchProductDetails(id) {
-  try {
-    const res = await fetch(`${API_BASE_URL}/api/products/${id}`);
-    if (!res.ok) throw new Error('Product not found');
 
-    const product = await res.json();
+function fetchProductDetails(id) {
+  const product = PRODUCTS.find(p => p.id === id);
 
-    // Update DOM elements
-    document.getElementById('loading').style.display = 'none';
-    document.getElementById('productDetail').style.display = 'grid'; // or 'flex' based on css
-
-    document.getElementById('pImg').src = product.img;
-    document.getElementById('pName').textContent = product.name;
-    document.getElementById('pPrice').textContent = "$" + product.price;
-
-    // Setup Add to Cart button
-    const addBtn = document.getElementById('addToCartBtn');
-    addBtn.onclick = () => {
-      // We can reuse the existing addToCart logic but we need to push to cart manually 
-      // since 'PRODUCTS' array might be empty on this page if we didn't fetch all.
-      // But actually, let's just use the product object we just fetched.
-      cart.push(product);
-      saveCart();
-      alert("Added " + product.name + " to cart!");
-    };
-
-  } catch (err) {
-    console.error(err);
+  if (!product) {
     document.getElementById('loading').style.display = 'none';
     document.getElementById('error').style.display = 'block';
+    return;
   }
+
+
+  document.getElementById('loading').style.display = 'none';
+  document.getElementById('productDetail').style.display = 'grid';
+
+  document.getElementById('pImg').src = product.img;
+  document.getElementById('pName').textContent = product.name;
+  document.getElementById('pPrice').textContent = "$" + product.price;
+
+
+  const addBtn = document.getElementById('addToCartBtn');
+  addBtn.onclick = () => {
+    cart.push(product);
+    saveCart();
+    alert("Added " + product.name + " to cart!");
+  };
 }
 
-// =======================
-// CART FUNCTIONS
-// =======================
+
 function addToCart(id) {
   const product = PRODUCTS.find(p => p.id === id);
   if (product) {
@@ -167,7 +131,7 @@ function saveCart() {
 }
 
 function updateCartUI() {
-  if (!cartList) return; // Guard clause
+  if (!cartList) return;
 
   cartList.innerHTML = "";
   let total = 0;
@@ -181,13 +145,19 @@ function updateCartUI() {
   if (cartCount) cartCount.textContent = cart.length;
 }
 
-// =======================
-// BUTTON EVENTS
-// =======================
+
 const openCartBtn = document.getElementById("openCart");
 if (openCartBtn) {
   openCartBtn.onclick = () => {
-    cartBox.style.display = cartBox.style.display === "block" ? "none" : "block";
+    cartBox.style.display = "";
+    cartBox.classList.add("open");
+  };
+}
+
+const closeCartBtn = document.getElementById("closeCart");
+if (closeCartBtn) {
+  closeCartBtn.onclick = () => {
+    cartBox.classList.remove("open");
   };
 }
 
@@ -225,55 +195,36 @@ if (cancelCheckout) {
 }
 
 if (checkoutForm) {
-  checkoutForm.addEventListener("submit", async (e) => {
+  checkoutForm.addEventListener("submit", (e) => {
     e.preventDefault();
 
+    const formData = new FormData(checkoutForm);
     const customer = {
-      name: document.getElementById("chkName").value,
-      email: document.getElementById("chkEmail").value,
-      address: document.getElementById("chkAddress").value
+      name: formData.get("name"),
+      email: formData.get("email"),
+      address: formData.get("address")
     };
 
-    try {
-      const res = await fetch(`${API_BASE_URL}/api/checkout`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ cart, customer })
-      });
+    // Calculate details
+    let total = 0;
+    cart.forEach(c => total += c.price);
 
-      console.log("Fetch Status:", res.status);
+    const order = {
+      id: "ORD-" + Math.floor(Math.random() * 100000),
+      date: new Date().toLocaleDateString(),
+      customer: customer,
+      items: cart,
+      total: total.toFixed(2)
+    };
 
-      if (res.status !== 200) {
-        throw new Error(`Server Error (Status: ${res.status}). See console.`);
-      }
+    localStorage.setItem("lastOrder", JSON.stringify(order));
 
-      const text = await res.text();
-      // ... parse JSON ...
-      console.log("Server Response:", text); // Debug log
 
-      let result;
-      try {
-        result = JSON.parse(text);
-      } catch (e) {
-        throw new Error("Server returned invalid JSON: " + text.substring(0, 100)); // Show preview of bad response
-      }
-
-      if (result.success) {
-        // Clear cart
-        cart = [];
-        saveCart();
-        checkoutModal.style.display = "none";
-        checkoutForm.reset();
-
-        // Redirect to Thank You page
-        window.location.href = 'thankyou.html';
-      } else {
-        alert("Checkout failed: " + result.message);
-      }
-    } catch (err) {
-      console.error(err);
-      alert("Error processing checkout:\n" + err.message);
-    }
+    cart = [];
+    saveCart();
+    checkoutModal.style.display = "none";
+    checkoutForm.reset();
+    window.location.href = "thankyou.html";
   });
 }
 
@@ -301,9 +252,7 @@ if (subscribeBtn) {
   };
 }
 
-// =======================
-// CONTACT FORM
-// =======================
+
 const contactForm = document.getElementById("contactForm");
 if (contactForm) {
   contactForm.addEventListener("submit", e => {
@@ -313,13 +262,10 @@ if (contactForm) {
   });
 }
 
-// =======================
-// INIT
-// =======================
 const yearEl = document.getElementById("year");
 if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-// Only fetch products if we are on the main page (i.e., productGrid exists)
+
 if (productGrid) {
   fetchProducts();
 }

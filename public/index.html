@@ -9,103 +9,55 @@
 </head>
 
 <body>
+
   <div class="container">
-    <!-- HEADER -->
+
     <header>
-
-      <div class="brand">
-        <div class="logo">BZ</div>
-        <div>
-          <h1>Blastzone</h1>
-          <div class="muted small">Gear for Epic Battles</div>
-        </div>
-      </div>
-
+      <div class="logo">Blastzone</div>
       <nav>
         <a href="#products">Products</a>
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
       </nav>
-
-      <div class="actions">
-        <button id="openCart" class="pill">Cart (<span id="cartCount">0</span>)</button>
-        <button class="btn ghost">Subscribe</button>
-      </div>
+      <button id="openCart" class="cart-btn">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M9 20C9 21.1 8.1 22 7 22C5.9 22 5 21.1 5 20C5 18.9 5.9 18 7 18C8.1 18 9 18.9 9 20ZM17 20C17 21.1 16.1 22 15 22C13.9 22 13 21.1 13 20C13 18.9 13.9 18 15 18C16.1 18 17 18.9 17 20ZM20 6H4.78L3.71 1H0V3H2.52L5.43 16.5C5.7 17.6 6.8 18.4 8 18.4H19V16.4H8.35C8.03 16.4 7.73 16.14 7.6 15.65L7.22 14H19C19.8 14 20.5 13.5 20.8 12.8L23.8 7.3C24.1 6.7 23.7 6 23 6H20Z"
+            fill="currentColor" />
+        </svg>
+        <span id="cartCount" class="badge">0</span>
+      </button>
     </header>
 
-    <!-- HERO SECTION -->
+
     <section class="hero">
-      <div class="hero-panel">
-        <div class="pill">New Arrivals</div>
-        <h2>Gear Up for Epic Battles</h2>
-        <p class="muted">Premium blasters and foam ammo for endless fun.</p>
-
-        <div class="cta-row">
-          <button class="btn" id="shopNow">Shop Now</button>
-          <button class="btn ghost" id="contactSales">Contact Sales</button>
-        </div>
-
-        <div class="features-row">
-          <div class="feature"><strong>Fast Delivery</strong>
-            <div class="muted small">Quick shipping</div>
-          </div>
-          <div class="feature"><strong>Safe & Tested</strong>
-            <div class="muted small">International standards</div>
-          </div>
-          <div class="feature"><strong>Great Value</strong>
-            <div class="muted small">Competitive prices</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- RIGHT SIDE PRODUCT CARD -->
-      <aside class="right-col">
-        <div class="card hero-card">
-          <img src="images/elitestrike.jpeg" />
-          <div class="card-body">
-            <div class="title">Elite Strike X-500</div>
-            <div class="meta">
-              <div class="muted small">Top-rated</div>
-              <div class="price">$79.99</div>
-              <button class="pill" data-add="x500">Add</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="feature subscribe-card">
-          <div class="title">Join the Action</div>
-          <div class="muted small">Sign up for updates</div>
-          <input id="email" class="input" placeholder="Your email">
-          <button class="btn" id="subscribe">Subscribe</button>
-        </div>
-      </aside>
+      <h1>Gear Up for Battle</h1>
+      <p>Premium blasters and foam ammo for endless fun.</p>
+      <button class="btn" id="shopNow">Shop Now</button>
     </section>
 
-    <!-- PRODUCTS -->
+
     <section id="products">
-      <h3>Featured Products</h3>
-      <div class="products" id="productGrid"></div>
+      <h2>Products</h2>
+      <div id="productGrid" class="products"></div>
     </section>
 
-    <!-- ABOUT -->
+
     <section id="about">
-      <div class="card about-card">
-        <h3>About Blastzone</h3>
-        <p class="muted">High-quality blasters & accessories for all ages.</p>
-      </div>
+      <h2>About Us</h2>
+      <p>Blastzone provides high-quality blasters and accessories for enthusiasts of all ages. We ensure safety,
+        durability, and maximum fun.</p>
     </section>
 
-    <!-- CONTACT -->
+
     <section id="contact">
-      <div class="card contact-card">
-        <div class="contact-left">
-          <h4>Contact Us</h4>
-          <p class="muted">We reply within 1–2 business days.</p>
+      <h2>Contact</h2>
+      <div class="contact-wrapper">
+        <div>
           <p>Email: sales@blastzone.example</p>
           <p>Phone: +1 (555) 123-4567</p>
         </div>
-
-        <form id="contactForm" class="contact-form">
+        <form id="contactForm">
           <input id="cname" class="input" placeholder="Name" required>
           <input id="cemail" class="input" placeholder="Email" required>
           <textarea id="cmsg" class="input" rows="4" placeholder="Message" required></textarea>
@@ -114,49 +66,56 @@
       </div>
     </section>
 
-    <!-- FOOTER -->
+
+    <section class="subscribe">
+      <h3>Join the Action</h3>
+      <div class="row">
+        <input id="email" class="input" placeholder="Your email">
+        <button class="btn" id="subscribe">Subscribe</button>
+      </div>
+    </section>
+
+
     <footer>
-      <div class="muted">© <span id="year"></span> BLASTZONE.</div>
-      <div class="muted">Support • FAQ • Shipping • Returns</div>
+      <p>&copy; <span id="year"></span> Blastzone. All rights reserved.</p>
     </footer>
   </div>
 
-  <!-- CART PANEL -->
-  <aside id="cart" class="cart">
-    <h3>Your Cart</h3>
-    <div class="cart-list" id="cartList"></div>
-    <div class="cart-footer">
-      <div class="muted">Total:</div>
-      <div id="cartTotal">$0.00</div>
+
+  <aside id="cart" class="cart" style="display:none;">
+    <div class="cart-header">
+      <h3>Your Cart</h3>
+      <button id="closeCart" class="close-btn">x</button>
+
     </div>
-    <div class="cart-actions">
-      <button class="btn" id="checkoutBtn">Checkout</button>
-      <button class="btn ghost" id="clearCartBtn">Clear</button>
+    <div id="cartList" class="cart-items"></div>
+    <div class="cart-footer">
+      <p>Total: <span id="cartTotal">$0.00</span></p>
+      <div class="row">
+        <button class="btn" id="checkoutBtn">Checkout</button>
+        <button class="btn-outline" id="clearCartBtn">Clear</button>
+      </div>
     </div>
   </aside>
 
-  <!-- CHECKOUT MODAL -->
+
   <div id="checkoutModal" class="modal-overlay" style="display: none;">
-    <div class="modal card">
+    <div class="modal">
       <div class="modal-header">
         <h3>Checkout</h3>
-        <button class="close-btn" id="closeCheckout">&times;</button>
+        <button id="closeCheckout" class="close-btn">&times;</button>
       </div>
-      <div class="modal-body">
-        <form id="checkoutForm">
-          <input id="chkName" class="input" placeholder="Full Name" required>
-          <input id="chkEmail" class="input" type="email" placeholder="Email Address" required>
-          <input id="chkAddress" class="input" placeholder="Shipping Address" required>
-          <!-- Card input removed -->
-          <div class="modal-actions">
-            <button type="submit" class="btn">Place Order</button>
-            <button type="button" class="btn ghost" id="cancelCheckout">Cancel</button>
-          </div>
-        </form>
-      </div>
+      <form id="checkoutForm">
+        <input id="chkName" name="name" class="input" placeholder="Full Name" required>
+        <input id="chkEmail" name="email" class="input" type="email" placeholder="Email Address" required>
+        <input id="chkAddress" name="address" class="input" placeholder="Shipping Address" required>
+        <div class="row">
+          <button type="submit" class="btn">Place Order</button>
+          <button type="button" class="btn-outline" id="cancelCheckout">Cancel</button>
+        </div>
+      </form>
     </div>
   </div>
-
 
   <script src="js/script.js"></script>
 </body>

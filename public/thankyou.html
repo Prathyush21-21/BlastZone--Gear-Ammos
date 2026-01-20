@@ -59,16 +59,77 @@
                 opacity: 1;
             }
         }
+
+        /* Billing Styles */
+        .invoice-box {
+            background: #111;
+            margin-top: 30px;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: left;
+            font-size: 0.9rem;
+            border: 1px solid #333;
+        }
+
+        .invoice-header {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid #333;
+            padding-bottom: 10px;
+            margin-bottom: 10px;
+        }
+
+        .invoice-details {
+            margin-bottom: 15px;
+        }
+
+        .invoice-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+            color: #ccc;
+        }
+
+        .invoice-total {
+            border-top: 1px solid #333;
+            padding-top: 10px;
+            margin-top: 10px;
+            display: flex;
+            justify-content: space-between;
+            font-weight: bold;
+            font-size: 1.1rem;
+            color: var(--accent);
+        }
     </style>
 </head>
 
 <body>
 
+
+
     <div class="thank-you-card">
         <div class="check-icon">✓</div>
         <h1>Thank You!</h1>
         <p class="muted">Your order has been placed successfully.</p>
-        <div>
+
+        <div id="invoice" class="invoice-box" style="display:none;">
+            <div class="invoice-header">
+                <span id="orderId">Order #</span>
+                <span id="orderDate">Date</span>
+            </div>
+            <div class="invoice-details">
+                <strong>Ship To:</strong><br>
+                <span id="custName"></span><br>
+                <span id="custAddress" class="muted"></span>
+            </div>
+            <div id="orderItems"></div>
+            <div class="invoice-total">
+                <span>Total</span>
+                <span id="orderTotal">$0.00</span>
+            </div>
+        </div>
+
+        <div style="margin-top:20px;">
             <a href="index.html" class="btn"
                 style="padding: 15px 30px; text-decoration: none; display: inline-block;">Return to
                 Home</a>
@@ -76,10 +137,33 @@
     </div>
 
     <script>
-        // Automatically redirect after 10 seconds if user does nothing
+        const orderData = localStorage.getItem("lastOrder");
+        if (orderData) {
+            const order = JSON.parse(orderData);
+            document.getElementById("invoice").style.display = "block";
+
+            document.getElementById("orderId").textContent = order.id;
+            document.getElementById("orderDate").textContent = order.date;
+            document.getElementById("custName").textContent = order.customer.name;
+            document.getElementById("custAddress").textContent = order.customer.address;
+            document.getElementById("orderTotal").textContent = "$" + order.total;
+
+            const itemsContainer = document.getElementById("orderItems");
+            order.items.forEach(item => {
+                itemsContainer.innerHTML += `
+                    <div class="invoice-item">
+                        <span>${item.name}</span>
+                        <span>$${item.price.toFixed(2)}</span>
+                    </div>
+                `;
+            });
+        }
+
         setTimeout(() => {
+            // Optional: clear order after showing invoice if desired
+            // localStorage.removeItem("lastOrder");
             window.location.href = 'index.html';
-        }, 10000);
+        }, 15000); // Increased timeout to allow reading invoice
     </script>
 </body>
 
